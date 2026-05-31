@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.14)
+project(iqbal_traders LANGUAGES CXX)
+
+set(BINARY_NAME "iqbal_traders")
+set(APPLICATION_ID "com.iqbaltraders.app")
+cmake_policy(VERSION 3.14...3.25)
+set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/run" CACHE PATH "..." FORCE)
+
+enable_testing()
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /SUBSYSTEM:windows")
+
+add_subdirectory("flutter")
+add_subdirectory("runner")
+
+install(TARGETS ${BINARY_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}"
+  COMPONENT Runtime)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/flutter_windows.dll"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}" COMPONENT Runtime)
